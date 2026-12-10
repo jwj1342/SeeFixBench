@@ -1,0 +1,15 @@
+{
+  "worker.py": "0a4399a9d8dc4987f4829de61f28f676548fe11498a54ff6e0d6fe5fc57af085",
+  "api_clients.py": "518f18b2f4e5fdaa8411b67a14b51c928c29f424d4ce3124db8bcd665eec55ae",
+  "rest_projection.py": "e67e4d38614b883ea5ad308516f7fcb33179cda39c348169d3cac49feac59c45",
+  "batch_common.py": "76699eaf7f3ab00690f40ed7d392ce4b0270baa7c7e9ff7c521bc7b198669b24",
+  "audited_environment.py": "8c072c9be70753f6c83f24f382a16029a71f72b49b391e2b3785f8dfd5c67cd5",
+  "audited_environment_v2.py": "b3652affa6a69d06236e1f93ee9d2353bac407d5d821968660bf9985ec9e82cd",
+  "visible_gold_v4.py": "0ce96f5436451a1b367c2741e377edb660323c3cae9b36ef825ee45ccc4e48f9",
+  "physical_scoring_v4.py": "f91f844a7013ef19ca1e1c331f29f8dc2c8edf914c8f9a11443c2d4d9ce06753",
+  "score_physical_batch_v4.py": "5ef9d55572d6f3e15c8607f4e10a39835368183931c7fa3082697d06a93af6c9",
+  "infer_server.py": "e3ef85b5863ece015781ea9cb2ac86aed806a9c28968cc4cc2a89ddc812c2039",
+  "sdk_probe.py": "c6d9f742320285e26a37ccdd7a98dcc540e3d19fd28a232fbb4e19ec5415e40d",
+  "turnitover/repair/openhands_runner.py": "db29b4cc0ba750b2b206fe23c1e315997c8b868795a9ab9ed90c9be99676cefd",
+  "turnitover/repair/table1_judges.py": "ca9061c62cacbca022be82a97b68d5fbe59288b8f3278c8c5c8c42ec342d71e7"
+}
