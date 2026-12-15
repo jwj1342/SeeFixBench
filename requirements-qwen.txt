@@ -1,4 +1,4 @@
-# Optional local inference environment; all pins verified in Alliance wheelhouse for Python 3.12.
+# Optional local inference environment; all pins verified in offline wheelhouse for Python 3.12.
 -r requirements.txt
 torch==2.7.1
 torchvision==0.22.1

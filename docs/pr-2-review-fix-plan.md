@@ -249,7 +249,6 @@ PR 正文改为：“单元测试和真实浏览器测试验证了工程链路�
 - `docs/iterative-synthesis.md`
 - `docs/architecture.md`
 - `docs/verifier.md`
-- `CLAUDE.md`
 - README 和 `docs/research-status.md`
 
 修改方案：
@@ -273,7 +272,7 @@ PR 正文改为：“单元测试和真实浏览器测试验证了工程链路�
 
 修改方案：
 
-- 从最新主分支恢复 9 月 12 日“本次交接检查”的原文和原有测试数字。
+- 从最新主分支恢复 9 月 12 日“复现检查”的原文和原有测试数字。
 - 在其后新增“PR #2 原生迭代闭环验证”段落。
 - 新段落记录本轮实际单元测试、浏览器测试、真实 gate 集成测试、E2E artifact 情况和 `git diff --check` 结果。
 

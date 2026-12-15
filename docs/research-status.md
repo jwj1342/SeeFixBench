@@ -100,7 +100,7 @@ python scripts/summarize_repair_experiment.py output/repair-model-new
 评估入口为 `scripts/evaluate_*qwen.py`、`scripts/evaluate_pair_readout.py` 和
 `scripts/evaluate_defect_readout.py`；这些需本地权重与 GPU，不是上述离线汇总的依赖。
 
-## 本次交接检查
+## 复现检查
 
 本次提交前执行：102 项单元测试通过，1 项可选 torch 依赖测试跳过；12 项实际浏览器测试通过。
 新增回归检查核对全部快照哈希、从逐轨迹记录重算修复汇总，并拒绝汇总与轨迹不一致的结果。

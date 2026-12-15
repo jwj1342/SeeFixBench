@@ -1,8 +1,8 @@
 # Qwen SFT 与固定观察评测协议
 
-本 PR 从 PR #7 (`laq/uniphys-e2e`, `0242f21`) 提取训练与评测基础设施。
+本 PR 从 PR #7 (`0242f21`) 提取训练与评测基础设施。
 它依赖 #7 提供的 Episode 导出、verifier 契约和 Qwen processor adapter。
-不包含数据构造、教师采集、浏览器闭环、Action SFT、联合训练、课程训练、Level 0、motion-grounded、visual stopping 或 Kimi 实验。历史研究代码和附件继续保留在 `laq/sft-training`；[历史结论](sft-experiments.md) 不作为本次代码的验证证据。
+不包含数据构造、教师采集、浏览器闭环、Action SFT、联合训练、课程训练、Level 0、motion-grounded、visual stopping 或 Kimi 实验。[历史结论](sft-experiments.md) 不作为本次代码的验证证据。
 
 ## 安装与基础测试
 

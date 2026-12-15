@@ -31,7 +31,7 @@ Preparation checks manifest-bound records, the exact 44 IDs/source objects, imag
 
 ## Environments and rendering
 
-`environment.json` records the observed SOAR package versions. Keep repair and GPU inference environments separate. `requirements-repair.txt` records Python 3.12.3, OpenHands SDK 1.62.0 and Playwright 1.58.0; `requirements-inference.txt` records Python 3.11.15 and the original Qwen stack. Reuse compatible environments where possible. Inference's `torch==2.10.0+cu128` needs the appropriate CUDA wheel source; do not install a GPU stack into the repair environment. These are observed direct dependencies, not a complete transitive lockfile.
+`environment.json` records the observed package versions. Keep repair and GPU inference environments separate. `requirements-repair.txt` records Python 3.12.3, OpenHands SDK 1.62.0 and Playwright 1.58.0; `requirements-inference.txt` records Python 3.11.15 and the original Qwen stack. Reuse compatible environments where possible. Inference's `torch==2.10.0+cu128` needs the appropriate CUDA wheel source; do not install a GPU stack into the repair environment. These are observed direct dependencies, not a complete transitive lockfile.
 
 Use a UTF-8 locale for archived scripts that read generated program text. On Windows, invoke the Python commands below as `python -X utf8 ...` (or set `PYTHONUTF8=1` before starting Python), so non-ASCII model output is not decoded using the system code page.
 
@@ -133,4 +133,4 @@ The archive is not shipped publicly. `analysis.json` includes condition counts, 
 
 ## Remaining work
 
-This package covers the five completed conditions. Full Evidence repair and Qwen3-VL-4B rest/scan baselines are not implemented as completed experiments. The next strong generator is undecided, including whether Kimi concurrency is viable. Image-removal experiments, 8B result reconciliation and paper cost definitions remain separate work. See [RESULTS.md](RESULTS.md) and the associated discussion Issue for protocol differences from Vulcan; this delivery does not merge those success rates or silently adopt its harness.
+This package covers the five completed conditions. Full Evidence repair and Qwen3-VL-4B rest/scan baselines are not implemented as completed experiments. The next strong generator is undecided, including whether Kimi concurrency is viable. Image-removal experiments, 8B result reconciliation and paper cost definitions remain separate work. See [RESULTS.md](RESULTS.md) and the associated discussion Issue for protocol differences from the main repair harness; this delivery does not merge those success rates or silently adopt its harness.

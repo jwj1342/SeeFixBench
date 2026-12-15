@@ -1,5 +1,4 @@
 #!/bin/bash
-#SBATCH --account=def-zhouyang
 #SBATCH --job-name=tio-qwen
 #SBATCH --gres=gpu:nvidia_h100_80gb_hbm3_2g.20gb:1
 #SBATCH --cpus-per-task=4

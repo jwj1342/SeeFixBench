@@ -2,10 +2,10 @@
 # Schedule Base, Evidence, and Ordinary 2B fixed-observation jobs safely.
 set -euo pipefail
 
-root=/home/laq/TurnItOver-900-base2b
-python_bin=/home/laq/experiments/kimi-v4-increment-v1/venv/bin/python
+root=${TIO_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}
+python_bin=${PYTHON_BIN:-python3}
 dataset="$root/data/three-tier-900-sft-v1"
-model=/home/laq/models/Qwen3-VL-2B-Instruct
+model=${TIO_MODELS:-$root/models}/Qwen3-VL-2B-Instruct
 manifest_sha=6d0fc5344810396e9454e83c58572f9a9ecdcae4cb53a477f59e9dd541fc6c25
 run_id=three-tier-900-2b-20261106-0240
 run_root="$root/results/$run_id"

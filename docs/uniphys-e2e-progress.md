@@ -1,6 +1,6 @@
 # UniPhys E2E：分支进度与后续工作
 
-> 分支：`laq/uniphys-e2e`｜核对基线：`0ebc025`（2026-10-11）
+> 核对基线：`0ebc025`（2026-10-11）
 > 依据：[Issue #4 Roadmap](https://github.com/jwj1342/TurnItOver/issues/4#issuecomment-6098267539)及[训练与评测补充](https://github.com/jwj1342/TurnItOver/issues/4#issuecomment-6098859780)。本文记录已证实的实现，不把计划、脚本存在或 Verifier 接受等同于研究成果。
 
 ## 给后续 Coding Agent 的约束（必须遵守）

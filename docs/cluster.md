@@ -28,7 +28,7 @@ sbatch --account=YOUR_ACCOUNT --partition=YOUR_PARTITION \
 
 ## 已有受管环境配置
 
-`scripts/setup_env.sh` 和 `scripts/bootstrap_login.sh` 保留了项目已有的 Environment Modules 与 Alliance wheelhouse 配置，**不是通用安装入口**。在匹配的环境中：
+`scripts/setup_env.sh` 和 `scripts/bootstrap_login.sh` 保留了项目已有的 Environment Modules 与 离线 wheelhouse 配置，**不是通用安装入口**。在匹配的环境中：
 
 ```bash
 bash scripts/bootstrap_login.sh
@@ -37,7 +37,7 @@ sbatch --account=YOUR_ACCOUNT scripts/slurm/smoke_browser.sbatch
 CONFIG=configs/generate_toy.yaml sbatch --account=YOUR_ACCOUNT scripts/slurm/generate_array.sbatch
 ```
 
-此路径从 wheelhouse 安装依赖（`pip install --no-index`），不使用 PyPI；新增依赖先用 `avail_wheels` 核验。登录环境位于 `.venv/`，计算作业在 `$SLURM_TMPDIR/venv` 创建环境。旧的 `.sbatch` 文件含已有账户默认值，必须通过命令参数覆盖或按本站修改；本地 Qwen 作业还包含具体 GPU 资源名，需额外匹配本站硬件。
+此路径从 wheelhouse 安装依赖（`pip install --no-index`），不使用 PyPI；新增依赖先用 `avail_wheels` 核验。登录环境位于 `.venv/`，计算作业在 `$SLURM_TMPDIR/venv` 创建环境。按站点要求通过 `--account` 或 `SBATCH_ACCOUNT` 指定账户；本地 Qwen 作业还包含具体 GPU 资源名，需额外匹配本站硬件。
 
 ## 网络、存储和复现
 

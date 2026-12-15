@@ -1,4 +1,4 @@
-# Observed SOAR environment; keep repair and inference in separate environments.
+# Observed environment; keep repair and inference in separate environments.
 # Python 3.11.15
 numpy==2.2.6
 scipy==1.17.1

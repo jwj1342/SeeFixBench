@@ -6,11 +6,11 @@
 
 ## 三层 900 诊断数据 v1.1
 
-[#10](https://github.com/jwj1342/TurnItOver/issues/10#issuecomment-6904414090) 的 900 例诊断实验继续使用 `laq/three-tier-900-sft-export` 分支及原训练/评测入口。本分支已兼容 5 类三层数据 `three-tier-900-sft-v1.1` 的 pass/fail/uncertain 标签、clean 认证和待裁决案例隔离；数据附件及固定代码版本见 [v1.1 说明](docs/three-tier-v1.1-release.md)。离线 runtime 附件是代码快照，无需为此更换训练框架或环境。此次未重跑训练。
+[#10](https://github.com/jwj1342/TurnItOver/issues/10#issuecomment-6904414090) 的 900 例诊断实验继续使用原训练/评测入口。本分支已兼容 5 类三层数据 `three-tier-900-sft-v1.1` 的 pass/fail/uncertain 标签、clean 认证和待裁决案例隔离；数据附件及固定代码版本见 [v1.1 说明](docs/three-tier-v1.1-release.md)。离线 runtime 附件是代码快照，无需为此更换训练框架或环境。此次未重跑训练。
 
 ## 当前研究进展
 
-合作者请先读 [研究状态与接手指南](docs/research-status.md)：包含研究问题、已验证证据、结论边界、下一轮完成标准和从零复现顺序。
+合作者请先读 [研究状态与复现指南](docs/research-status.md)：包含研究问题、已验证证据、结论边界、下一轮完成标准和从零复现顺序。
 [已提交测量快照](results/2026-09-12/README.md) 可直接核对指标、真实模型补丁与费用，无需 API 或 GPU。
 修复试验中固定观察成功 1/3，三种额外反馈条件各成功 3/3；仅三个损坏案例，不能作为训练收益或泛化结论。
 
@@ -165,4 +165,3 @@ pytest -m browser  # 需要 web/dist 和 Playwright 浏览器
 - [架构说明](docs/architecture.md)：模块边界与固定契约。
 - [协议说明](docs/protocol.md)：浏览器运行时接口与验证记录约定。
 - [实验说明](docs/experiments.md)：示例复现与当前研究范围。
-- [仓库工作约定](CLAUDE.md)：环境、依赖与提交前检查。

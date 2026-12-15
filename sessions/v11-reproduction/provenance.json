@@ -8,82 +8,82 @@
   "frozen_files": [
     {
       "path": "frozen/batch_common.py",
-      "origin": "SOAR final code-v2 snapshot",
+      "origin": "final code-v2 snapshot",
       "sha256": "76699eaf7f3ab00690f40ed7d392ce4b0270baa7c7e9ff7c521bc7b198669b24"
     },
     {
       "path": "frozen/worker_v2.py",
-      "origin": "SOAR final code-v2 snapshot",
+      "origin": "final code-v2 snapshot",
       "sha256": "26dceef1c3f6b6bea01dd8a9283e3f8ffc4554e810701d58b659103db863d1b8"
     },
     {
       "path": "frozen/worker_gold_v3.py",
-      "origin": "SOAR final code-v2 snapshot",
+      "origin": "final code-v2 snapshot",
       "sha256": "7b90ae5a6669cc63338d81cc7d2d454b51e073eb6e6365a81ee84e60f796f118"
     },
     {
       "path": "frozen/worker_gold_v4.py",
-      "origin": "SOAR final code-v2 snapshot",
+      "origin": "final code-v2 snapshot",
       "sha256": "dd7b99be39151fcbc5f6ec84fca57d944f1fcdd9b44b0b53a9ce62b8d69e999a"
     },
     {
       "path": "frozen/visible_gold_v2.py",
-      "origin": "SOAR final code-v2 snapshot",
+      "origin": "final code-v2 snapshot",
       "sha256": "c52c392355e671eb98fab934f4c472d33f20c310dd5df7fd8ac86acc27bbb6e7"
     },
     {
       "path": "frozen/visible_gold_v3.py",
-      "origin": "SOAR final code-v2 snapshot",
+      "origin": "final code-v2 snapshot",
       "sha256": "5e5c75e023dbd478cdc384537cf88abe17cbaec0df8c92038bde10e69ef74bb8"
     },
     {
       "path": "frozen/visible_gold_v4.py",
-      "origin": "SOAR final code-v2 snapshot",
+      "origin": "final code-v2 snapshot",
       "sha256": "0ce96f5436451a1b367c2741e377edb660323c3cae9b36ef825ee45ccc4e48f9"
     },
     {
       "path": "frozen/audited_environment.py",
-      "origin": "SOAR final code-v2 snapshot",
+      "origin": "final code-v2 snapshot",
       "sha256": "8c072c9be70753f6c83f24f382a16029a71f72b49b391e2b3785f8dfd5c67cd5"
     },
     {
       "path": "frozen/audited_environment_v2.py",
-      "origin": "SOAR final code-v2 snapshot",
+      "origin": "final code-v2 snapshot",
       "sha256": "b3652affa6a69d06236e1f93ee9d2353bac407d5d821968660bf9985ec9e82cd"
     },
     {
       "path": "frozen/physical_scoring.py",
-      "origin": "SOAR final code-v2 snapshot",
+      "origin": "final code-v2 snapshot",
       "sha256": "7413506281b378bb82128534b949b6bd33e8b36eac7a7da60efc3553afa41231"
     },
     {
       "path": "frozen/physical_scoring_v4.py",
-      "origin": "SOAR final code-v2 snapshot",
+      "origin": "final code-v2 snapshot",
       "sha256": "f91f844a7013ef19ca1e1c331f29f8dc2c8edf914c8f9a11443c2d4d9ce06753"
     },
     {
       "path": "frozen/score_physical_batch.py",
-      "origin": "SOAR final code-v2 snapshot",
+      "origin": "final code-v2 snapshot",
       "sha256": "55f452fa617f9e611eadf1509e51c2fea3d34261faa0cd070c9f4f35e627fd57"
     },
     {
       "path": "frozen/score_physical_batch_v4.py",
-      "origin": "SOAR final code-v2 snapshot",
+      "origin": "final code-v2 snapshot",
       "sha256": "5ef9d55572d6f3e15c8607f4e10a39835368183931c7fa3082697d06a93af6c9"
     },
     {
       "path": "frozen/infer_server.py",
-      "origin": "SOAR final code-v2 snapshot",
+      "origin": "final code-v2 snapshot",
       "sha256": "03529304b6dac62aae893493d302c1c691ebd389b18e6d29125a45bff0fc7084"
     },
     {
       "path": "frozen/turnitover/repair/openhands_runner.py",
-      "origin": "SOAR final code-v2 snapshot",
+      "origin": "final code-v2 snapshot",
       "sha256": "db29b4cc0ba750b2b206fe23c1e315997c8b868795a9ab9ed90c9be99676cefd"
     },
     {
       "path": "frozen/turnitover/repair/table1_judges.py",
-      "origin": "SOAR final code-v2 snapshot",
+      "origin": "final code-v2 snapshot",
       "sha256": "ca9061c62cacbca022be82a97b68d5fbe59288b8f3278c8c5c8c42ec342d71e7"
     },
     {
@@ -103,7 +103,7 @@
     },
     {
       "path": "frozen/renderer/index.html",
-      "origin": "SOAR compiled renderer entry page",
+      "origin": "compiled renderer entry page",
       "sha256": "06220eedfd10d170188df320c8f4616c00f69f4d3942eccd565e0c7af6dfc673"
     }
   ],

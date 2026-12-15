@@ -55,7 +55,7 @@ python -m turnitover generate --config configs/generate_replicacad.yaml \
 观测覆盖所有关节的上下限和中点；`zero` 仍表示下限，不等于 rest，`limit` 也不必然等于打开状态。
 
 ```bash
-sbatch --account=def-zhouyang --job-name=tio-mesh-benchmark --time=01:00:00 \
+sbatch --job-name=tio-mesh-benchmark --time=01:00:00 \
   --cpus-per-task=2 --mem=8G --export=ALL,OPENBLAS_NUM_THREADS=1,OMP_NUM_THREADS=1 \
   scripts/slurm/run_portable.sbatch .venv-local/bin/python scripts/run_mesh_benchmark.py
 ```

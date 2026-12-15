@@ -29,7 +29,7 @@ Ordinary Train 为 300 pass / 300 fail，Evidence Train 为 300 pass / 279 fail 
 ## 文件与加载
 
 - `three-tier-900-sft-v1.1.zip`：900 例完整导出、原图、私有注入标签、标签变更清单、quarantine 清单和人工对账记录。
-- 训练与评测继续使用 #10 的 `laq/three-tier-900-sft-export` 分支。本版在 `88ac0df359a454bfea8c4a3fd3e920fec8b24381` 基础上增加 v1.1 标签兼容，数据版本对应的固定代码 commit 见 [#10 更新评论](https://github.com/jwj1342/TurnItOver/issues/10#issuecomment-6904414090)。训练入口、Base/Ordinary/Evidence 对照和原环境不变。
+- 训练与评测沿用 #10 的代码入口。本版在 `88ac0df359a454bfea8c4a3fd3e920fec8b24381` 基础上增加 v1.1 标签兼容，数据版本对应的固定代码 commit 见 [#10 更新评论](https://github.com/jwj1342/TurnItOver/issues/10#issuecomment-6904414090)。训练入口、Base/Ordinary/Evidence 对照和原环境不变。
 - `three-tier-900-sft-v1.1-runtime.zip` 是同一套配套运行代码的离线发布快照，可以作为校验或离线备份；不要求用附件替代 Git 分支。更新前的 900 诊断加载器拒绝 pass，此限制不适用于本次更新后的代码，也不适用于原本支持 pass 的 120 例二分类代码。
 - `release-manifest.json`、`SHA256SUMS.txt`：来源、数据 manifest 和附件哈希。
 - `verification.json`、`unit-tests.txt`：发布校验记录，属于数据与程序测试，**不是模型实验结果**。
@@ -50,6 +50,6 @@ Test 仅为机械补标、完整性校验和打包读取，没有进行模型评
 
 这是所有者授权的实验性标签预发布，不是已完成全部人工审核的正式 benchmark，也不证明修复停止能力已达标。现有 clean 仍是参考自身对照，未新增正常外观变化，不能据此声称解决像素捷径。
 
-数据、图片、私有标签及审核回件只发布在 `mmk1209/TIO-datasets` 私有仓库及其 Release。遵循原 PartNet-Mobility/ShapeNet 非商业研究使用与访问限制，不得转存到公开仓库或未经授权的服务。
+数据、图片、私有标签及审核回件只发布在 私有仓库及其 Release。遵循原 PartNet-Mobility/ShapeNet 非商业研究使用与访问限制，不得转存到公开仓库或未经授权的服务。
 
 关联：[训练 #10](https://github.com/jwj1342/TurnItOver/issues/10)、[人工审核 #16](https://github.com/jwj1342/TurnItOver/issues/16)。RP29 v2.1 的独立进展仍见 [#17](https://github.com/jwj1342/TurnItOver/issues/17)。

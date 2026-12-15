@@ -1,4 +1,4 @@
-"""Portable entry points around the byte-preserved SOAR repair implementation.
+"""Portable entry points around the byte-preserved repair implementation.
 
 Private inputs and outputs live in an explicitly supplied, initially empty workdir.
 No command discovers credentials, connects to a server, or submits scheduler jobs.

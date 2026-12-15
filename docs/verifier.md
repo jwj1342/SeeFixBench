@@ -40,7 +40,7 @@ The initial small vision baseline is [Qwen3-VL-2B-Instruct](https://huggingface.
 at revision `89644892e4d85e24eaac8bacfd4f463576704203`. This is an upstream pretrained model,
 not a verifier fine-tuned on our data. Model size/quality alone does not establish verifier accuracy.
 
-Prepare on a login node, using Alliance wheels only:
+Prepare on a login node, using offline wheels only:
 
 ```bash
 source scripts/setup_local.sh  # 受管集群改用 scripts/setup_env.sh

@@ -11,20 +11,20 @@
       "bytes": 313
     },
     "data/benchmarks/oracle-v1/manifest.json": {
-      "sha256": "9d28164154ef20443ea8206c3ae647db6224cf06733d0a6f7c2b25175f53da11",
-      "bytes": 11970
+      "sha256": "7c759acf22c8406f5c1ec8b2c8e03c103bd0887ba1951e18586c47d873bfb8bb",
+      "bytes": 10122
     },
     "data/benchmarks/paired-v1/manifest.json": {
-      "sha256": "d130a669341636077aa3efaf709e1105639fc687df85bb5bd04a1671ccb2cfec",
-      "bytes": 698
+      "sha256": "df57362c0a080e5d7a351d2da93f2191fb413d058b676de156e2aceae63cd9cf",
+      "bytes": 674
     },
     "data/benchmarks/oracle-action-distributions-v1/manifest.json": {
-      "sha256": "29a783c1fa26327c7144ad96e4a57567ce2444b770532d069d3c2b8dbf726638",
-      "bytes": 1762
+      "sha256": "ada367677341dfe0d693ce4e02a62ca2e0d9131f521e40de214a0fb0118da9eb",
+      "bytes": 1738
     },
     "output/replicacad-fk-v3/audit.json": {
-      "sha256": "36228101b67d63b4024019ec8dd6f5bdf94453a27c7558dc4c760750a85ff444",
-      "bytes": 32990
+      "sha256": "498ea499bb2a4a242e862f26a3da43c59b8679eb902962db7518f0ff774f19c4",
+      "bytes": 32366
     },
     "output/oracle-observable-ambiguity-v1.json": {
       "sha256": "458f8037de4d5ef716af0b28935de65066d3d29d2107fa6c4c2d0de9c39b7bec",

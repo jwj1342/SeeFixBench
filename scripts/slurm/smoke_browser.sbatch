@@ -1,5 +1,4 @@
 #!/bin/bash
-#SBATCH --account=def-zhouyang
 #SBATCH --job-name=tio-smoke
 #SBATCH --cpus-per-task=2
 #SBATCH --mem=4G
