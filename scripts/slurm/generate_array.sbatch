@@ -1,5 +1,4 @@
 #!/bin/bash
-#SBATCH --account=def-zhouyang
 #SBATCH --job-name=tio-generate
 #SBATCH --array=0-7
 #SBATCH --cpus-per-task=2

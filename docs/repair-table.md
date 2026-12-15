@@ -45,7 +45,7 @@ verdict 类 judge 的一节是 verdict 本身（status、findings 含 part、def
 
 ## 运行
 
-登录节点只跑无模型的 judge 和脚本生成器的冒烟。正式实验走 `scripts/slurm/repair_table.sbatch`（在仓库根目录提交，账户和 GPU 在命令行给，完整命令见 `docs/vulcan-handoff.md`），环境变量 CASES、OUT、JUDGES、GENERATOR（api 或 scripted-stop、scripted-fix），api 时再给 GENERATOR_MODEL，例如 `moonshotai/kimi-k3` 或 `anthropic/claude-fable-5.1`，模型 id 会覆盖 `.env` 里的 `TIO_GENERATOR_MODEL`，凭证仍从 `.env` 读。生成器调用不设 temperature，客户端没有这个参数，论文要写不能逐次复现。
+登录节点只跑无模型的 judge 和脚本生成器的冒烟。正式实验走 `scripts/slurm/repair_table.sbatch`（在仓库根目录提交，账户和 GPU 在命令行给，环境配置见 `docs/cluster.md`），环境变量 CASES、OUT、JUDGES、GENERATOR（api 或 scripted-stop、scripted-fix），api 时再给 GENERATOR_MODEL，例如 `moonshotai/kimi-k3` 或 `anthropic/claude-fable-5.1`，模型 id 会覆盖 `.env` 里的 `TIO_GENERATOR_MODEL`，凭证仍从 `.env` 读。生成器调用不设 temperature，客户端没有这个参数，逐次输出可能不同。
 
 ```bash
 CASES=... OUT=... JUDGES="none pixel zs8b_screenshot zs8b_sweep ours_2b_ordinary ours_2b_evidence ours_8b_evidence gold" \
@@ -55,9 +55,9 @@ python scripts/summarize_repair_table.py --out <OUT> [<OUT2> ...] --cases <CASES
 
 每个 judge 的分母都是 `--case-ids-file` 列出的案例（必填）。缺失、未完成和 `generator_error` 的 episode 在成功率里算失败，其标签算未解决，分别计入 Missing（缺失或未完成）和 Error 两列。汇总表的列是成功率及 Wilson 95% 置信区间、按缺陷类型的 resolved（该标签涉及部件的全部审计不变量在最后一次被采纳补丁的程序上通过，没有采纳过补丁时用初始程序）、定位率（finding 的部件与同类型标签部件相交）、Inv.（返回补丁的轮次中无效补丁的比例）、到首次通过的生成器调用数和 token、非改进率和状态重访率（只数补丁被采纳的轮次）以及供应商报告费用。后几列在完成的 episode 上按轮次或 finding 合并计算。
 
-## 她的 58 例修复包
+## SeeFixBench-Split 的 58 例修复包
 
-私有仓库 release `three-tier-900-validation-repair-58-v1`（`mmk1209/TIO-datasets`），解压在 `/scratch/jwj/tio-runs/data900/repair58/three-tier-900-validation-repair-58-v1/`，runner 对 `--cases` 指向这个目录时按 `manifest.json` 的 `format` 字段自动识别。
+SeeFixBench-Split 的历史修复包 `three-tier-900-validation-repair-58-v1` 解压在 `$TIO_RUNS/data900/repair58/three-tier-900-validation-repair-58-v1/`，runner 对 `--cases` 指向这个目录时按 `manifest.json` 的 `format` 字段自动识别。
 
 ```
 manifest.json      format three-tier-900-validation-repair-programs-v1，58 例，Easy 20 Medium 19 Hard 19，只有 validation
@@ -70,13 +70,6 @@ runtime/ views.*   three r170、harness、program_abi.ts（与仓库一致）、
 SHA256SUMS verify.mjs verification.json browser-verification.json
 ```
 
-包里没有缺陷标签，runner 用 `--labels` 从 900 导出的 `annotations.private.jsonl` 按 case id 取 labels，用 `--episodes` 从 `validation.episodes.jsonl` 的证据目标推出每个格子曝光哪些标签，gold judge 据此引用步骤。扫描按 `views`、`target_joint_id` 和 `observation_cells` 的状态定义，关节值直接用 `state_values`（她的 rest 是 0，limit 是上限，mid 是她记录的值，18 个目标关节下限不为 0，所以不能用档位推算）。加载时校验 typescript_sha256。
+包里没有缺陷标签，runner 用 `--labels` 从 900 导出的 `annotations.private.jsonl` 按 case id 取 labels，用 `--episodes` 从 `validation.episodes.jsonl` 的证据目标推出每个格子曝光哪些标签，gold judge 据此引用步骤。扫描按 `views`、`target_joint_id` 和 `observation_cells` 的状态定义，关节值直接用 `state_values`（rest 是 0，limit 是上限，mid 是数据包记录的值，18 个目标关节下限不为 0，所以不能用档位推算）。加载时校验 typescript_sha256。
 
-包里没有记录取景，她的图也不是自动取景（自动取景下物体偏大，例如 eb-0f542119f7b0 宽 108 像素，原图 86 像素）。取景由 `scripts/exp900/derive_pack_framing.py` 恢复并写进 `turnitover/repair/framing_900.json`，`load_pack` 读它填 `Case.framing`。规则：参考程序在目标关节 rest、mid、limit 三个值下（其他关节为 0）全部顶点的世界坐标包围盒取并集，中心是盒中心，半径是半对角线乘按层次的余量，Easy 1.25、Medium 1.5、Hard 1.15（三层由三个不同的发布构建器渲染）。`scripts/exp900/check_pack_framing.py` 用修复循环的同一条渲染路径重画第 0 轮的参考图和候选图，与原图逐张比较。2026-11-15 在每层 3 例（共 66 张）上核对：52 张逐字节相同，其余 14 张各只有 1 到 3 个轮廓像素不同（单像素最大绝对差 94/255，整图平均绝对差不超过 0.001），物体包围盒全部一致。剩下的差异来自构建器的浮点细节（用双精度包围盒能消掉其中一部分，但不是全部），包里没有足够信息复现。其余 49 例只按同一规则推导，没有逐张渲染核对，可在 CPU 作业里对全部 58 例运行该脚本。
-
-## 当前状态（2026-11-11）
-
-- 单元测试、登录节点脚本修复器检查和她的 58 例修复包加载都已通过；GPU 路径（基座加 LoRA 的 judge）尚未在作业里验证，作业因队列原因取消。
-- 生成器通过 `.env` 配置。目前可用的只有经中转站访问的 Kimi K3（Anthropic 消息格式，模型名 `k3`，带 thinking 块），该中转站在 Cloudflare 后面，`turnitover/models/client.py` 已加 User-Agent 头。Claude 侧尚无通道。
-- 费用估算：她的程序约 70 KB，一次调用两万多 token 输入；58 例、8 种 judge、3 轮、两个生成器约 2800 次调用。
-- 作业脚本已移到 `scripts/slurm/repair_table.sbatch`，按 judge 分作业并行，用 `scripts/exp900/eligible_cases.py` 定资格集，计算节点无外网时用 `scripts/exp900/connect_proxy.py` 转发。11-15 的执行计划见 `docs/vulcan-handoff.md`。
+包里没有记录取景，原始图像也不是自动取景（自动取景下物体偏大，例如 eb-0f542119f7b0 宽 108 像素，原图 86 像素）。取景由 `scripts/exp900/derive_pack_framing.py` 恢复并写进 `turnitover/repair/framing_900.json`，`load_pack` 读它填 `Case.framing`。规则：参考程序在目标关节 rest、mid、limit 三个值下（其他关节为 0）全部顶点的世界坐标包围盒取并集，中心是盒中心，半径是半对角线乘按层次的余量，Easy 1.25、Medium 1.5、Hard 1.15（三层由三个不同的发布构建器渲染）。`scripts/exp900/check_pack_framing.py` 用修复循环的同一条渲染路径重画第 0 轮的参考图和候选图，与原图逐张比较。2026-11-15 在每层 3 例（共 66 张）上核对：52 张逐字节相同，其余 14 张各只有 1 到 3 个轮廓像素不同（单像素最大绝对差 94/255，整图平均绝对差不超过 0.001），物体包围盒全部一致。剩下的差异来自构建器的浮点细节（用双精度包围盒能消掉其中一部分，但不是全部），包里没有足够信息复现。其余 49 例只按同一规则推导，没有逐张渲染核对，可在 CPU 作业里对全部 58 例运行该脚本。

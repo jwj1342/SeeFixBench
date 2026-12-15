@@ -1,4 +1,4 @@
-# Mirrors code900/requirements-qwen.txt (laq/three-tier-900-sft-export 88ac0df); all pins present in the Alliance wheelhouse for python/3.12.
+# Mirrors code900/requirements-qwen.txt (88ac0df); all pins present in the offline wheelhouse for python/3.12.
 torch==2.7.1
 torchvision==0.22.1
 transformers==4.57.6

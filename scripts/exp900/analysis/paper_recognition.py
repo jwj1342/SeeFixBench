@@ -1,7 +1,7 @@
 """Recognition numbers for tables/recognition.tex and tables/recognition_sizes.tex, with explicit run selection.
 
 Every (size, supervision, seed) and every zero-shot base contributes exactly one evaluation, chosen by hardware:
-  --hardware main   H100 (Nibi) when it exists, else L40S (Vulcan): the paper's main rows.
+  --hardware main   H100 when it exists, else L40S: the paper's main rows.
   --hardware l40s   only L40S evaluations (same-hardware comparison with the withheld-evidence runs).
 Hardware comes from the first line of <run>/env.txt. Two evaluations of the same item on the same hardware are an error.
 Columns: per-tier and overall defect Macro-F1 (her scorer), part-localization F1, evidence support, findings, and from

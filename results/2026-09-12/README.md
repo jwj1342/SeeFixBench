@@ -1,8 +1,8 @@
 # 2026-09-12 实验测量快照
 
 先读[当前研究状态](../../docs/research-status.md)了解问题、结论与限制。
-本目录包含 124 份原始测量记录（约 270 KB），由 `scripts/export_research_snapshot.py` 按明确文件清单复制。
-`snapshot.json` 保存每份文件的 SHA-256 与大小；复制过程不改写历史记录。
+本目录包含 124 份测量记录（约 270 KB），由 `scripts/export_research_snapshot.py` 按明确文件清单复制。
+`snapshot.json` 保存每份文件的 SHA-256 与大小；公开副本将个人绝对路径改为仓库相对路径，并同步更新相关清单的哈希和大小。测量值保持不变。
 
 | 目录 | 内容 |
 | --- | --- |

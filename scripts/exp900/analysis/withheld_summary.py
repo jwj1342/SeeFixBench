@@ -16,7 +16,7 @@ import os
 import json, re
 from collections import defaultdict
 from pathlib import Path
-TIO = Path(os.environ.get('TIO_RUNS', '/scratch/jwj/tio-runs'))
+TIO = Path(os.environ.get('TIO_RUNS', Path(__file__).resolve().parents[3] / 'tio-runs'))
 VERSION = os.environ.get('VERSION', 'v1')
 WITHHELD = TIO / f'data900/three-tier-900-withheld-{VERSION}/episode_export'
 SRC = TIO / ('data900/three-tier-900-sft-v1.1' if VERSION == 'v11' else 'data900/three-tier-900-sft-v1/episode_export')
@@ -53,7 +53,7 @@ def discover_withheld():
     return runs
 
 
-FULL_HARDWARE = os.environ.get('FULL_HARDWARE', 'original')   # l40s: compare with the Vulcan L40S re-evaluations (same hardware as withheld)
+FULL_HARDWARE = os.environ.get('FULL_HARDWARE', 'original')   # l40s: compare with the L40S re-evaluations (same hardware as withheld)
 
 
 def on_l40s(run_dir: Path) -> bool:

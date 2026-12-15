@@ -1,7 +1,7 @@
 """Transfer manifest for the experiment data that is not in git (models/ and tio-runs/ inputs).
 
-write  (on Nibi):   records size for every file and SHA256 for files up to 64 MB.
-check  (on Vulcan): compares sizes and those hashes; weight shards and zips are checked by size, and by hash with --full.
+write:   records size for every file and SHA256 for files up to 64 MB.
+check: compares sizes and those hashes; weight shards and zips are checked by size, and by hash with --full.
 Standard library only, so it runs before any venv exists:
 
     python3 scripts/exp900/manifest.py check                # login node, about a minute
@@ -45,7 +45,7 @@ def check(full: bool) -> int:
     expected = [line.split("\t") for line in MANIFEST.read_text().splitlines() if line and not line.startswith("#")]
     missing, wrong_size, wrong_hash, unhashed = [], [], [], 0
     big_hashes = {}
-    if full:     # weights were not hashed on Nibi; the 2B weight hash is the official one recorded by scripts/download_qwen.py
+    if full:     # weights were not hashed; the 2B weight hash is the official one recorded by scripts/download_qwen.py
         big_hashes["models/Qwen3-VL-2B-Instruct/model.safetensors"] = "7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0"
     for rel, size, digest in expected:
         path = ROOT / rel

@@ -1,4 +1,4 @@
-# vLLM generator server, installed with --no-deps (scripts/slurm/vllm_serve.sbatch). Resolved 2026-11-15 from the Alliance
+# vLLM generator server, installed with --no-deps (scripts/slurm/vllm_serve.sbatch). Resolved 2026-11-15 from the offline
 # wheelhouse for python/3.12 with the opencv module loaded (cv2 comes from the module; the opencv dummy wheel is skipped).
 # Left out on purpose: opencv-python-headless (module), nccl4py and nccl-extensions (cp314 only; multi-GPU comm, unused at TP=1).
 vllm==0.32.0

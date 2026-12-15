@@ -16,7 +16,7 @@ import os
 import json, sys
 from collections import defaultdict
 from pathlib import Path
-TIO = Path(os.environ.get('TIO_RUNS', '/scratch/jwj/tio-runs'))
+TIO = Path(os.environ.get('TIO_RUNS', Path(__file__).resolve().parents[3] / 'tio-runs'))
 EXPORT = TIO / 'data900/three-tier-900-sft-v1/episode_export'
 INV = TIO / 'action900/inventory/case-inventory.private.jsonl'
 sys.path.insert(0, str(TIO / 'action900/scripts'))

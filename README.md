@@ -334,7 +334,7 @@ validation.episodes.jsonl
 
 需要本地 Qwen verifier 的条件还必须提供基础模型、对应 LoRA checkpoint，并申请 GPU。
 
-集群账户、分区、模块、GPU 类型、网络配置和输出路径必须按实际环境设置。历史 Vulcan 路径或账户不能直接复制到其他集群。
+集群账户、分区、模块、GPU 类型、网络配置和输出路径必须按实际环境设置。
 
 ### 结果汇总
 

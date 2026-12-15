@@ -5,7 +5,7 @@
 #   MODEL=models/Qwen3.8-27B-FP8 sbatch --account=$ACCT --gpus-per-node=l40s:1 --cpus-per-task=8 --mem=64G \
 #     --time=12:00:00 --output=tio-runs/logs/%x-%j.out scripts/slurm/vllm_serve.sbatch
 # Writes http://<node>:<port>/v1 to $TIO_RUNS/vllm/<jobid>.endpoint. Requests need the key in ~/.tio-vllm-token
-# (COMPATIBLE_API_KEY); repair jobs pass GEN_NO_PROXY=<node> so they bypass the Squid http_proxy set by the prolog.
+# (COMPATIBLE_API_KEY); repair jobs pass GEN_NO_PROXY=<node> for direct access to the model server.
 # Required env: MODEL. Optional: SERVED_NAME (default basename of MODEL), TP (1), MAX_MODEL_LEN (65536), MAX_NUM_SEQS (32;
 #   Qwen3.5-family hybrid attention needs one Mamba cache block per sequence, about 185 fit on one L40S),
 #   VLLM_EXTRA (extra `vllm serve` arguments), TIO_RUNS (default <repo>/tio-runs).

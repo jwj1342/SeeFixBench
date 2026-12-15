@@ -1,12 +1,12 @@
-# Vulcan 截稿实验结果（2026-11-15）
+# 历史实验结果（2026-11-15）
 
-本目录是在 Vulcan 上补跑与汇总的结果，供填写论文表格。论文正文没有改动；这里给出数字、对应的 LaTeX 行和每个数的出处。代码基线是分支 `exp/vulcan-900`，数据是 `three-tier-900-sft-v1`（manifest sha256 `6d0fc534…`）。
+本目录是补跑与汇总的结果，供填写论文表格。论文正文没有改动；这里给出数字、对应的 LaTeX 行和每个数的出处。数据是 `three-tier-900-sft-v1`（manifest sha256 `6d0fc534…`）。
 
 ## 运行环境
 
-- 识别：Qwen3-VL-2B/4B/8B 加 LoRA（r8，α16）。17 个已有 checkpoint 在 Nibi H100 MIG 上训练并评测。8B Ordinary 的第 3 个种子（20261213）在 Vulcan L40S 上训练。测试集评测、withheld、各观测条件评测和验证集同硬件重评都在 L40S 上完成。
-- 修复：生成器是开源的 **Qwen3.8-27B-FP8**（revision `c3a462cc`），用 vLLM 0.32.0 在 L40S 上单卡起 6 个副本。thinking 开启，`reasoning_effort` 用默认的 xhigh，采样参数沿用模型自带的 temperature 1.0、top_p 0.95、top_k 20，max_tokens 为 32768。Kimi K3 中转站从 11-15 14:40 起一直返回 503，所以 frontier 生成器那一列还没有数。
-- 每个结果文件都写明了它用到的运行目录。原始输出在 `tio-runs/out/` 和 `tio-runs/repair/q38/` 下，不进 git。
+- 识别：Qwen3-VL-2B/4B/8B 加 LoRA（r8，α16）。17 个已有 checkpoint 在 H100 MIG 上训练并评测。8B Ordinary 的第 3 个种子（20261213）在 L40S 上训练。测试集评测、withheld、各观测条件评测和验证集同硬件重评都在 L40S 上完成。
+- 修复：生成器是开源的 **Qwen3.8-27B-FP8**（revision `c3a462cc`），用 vLLM 0.32.0 在 L40S 上单卡起 6 个副本。thinking 开启，`reasoning_effort` 用默认的 xhigh，采样参数沿用模型自带的 temperature 1.0、top_p 0.95、top_k 20，max_tokens 为 32768。该批次未获得 Kimi K3 结果。
+- 识别结果中的 runNN 为公开编号，同一编号代表同一批作业。原始输出在 `tio-runs/out/` 和 `tio-runs/repair/q38/` 下，不进 git。
 
 ## 表格与文件对应
 
@@ -31,12 +31,12 @@
 5. **没有训练目标是 pass，clean 候选与参考图逐字节相同。** 因此状态准确率和 false pass 靠像素差分就能拿满分，不能当作模型理解的证据。
 6. **硬件会影响结果。** 同一个 checkpoint，在 L40S 和 H100 上评测会差几个点：2B Evidence 验证集 All F1 是 22.8 对 24.6。主表里 8B Ordinary 的第 3 个种子来自 L40S，需要注明。
 7. **withheld 的 47 例有选择偏差。** 被剔除的 13 例里，11 例所有格子都暴露缺陷（其中 9 例是 `part_offset`）。留下的格子全是像素完全相同的，所以 pixel judge 必然得 100%。
-8. **`oracle_selection` 是代理结果。** 论文说的是“单独冻结、动作网格经过审计的留出集”，Vulcan 上没有这份数据。这里的结果来自 900 测试集的像素暴露记录：按 case 计的指标可靠，按标签计的召回只用单缺陷例子。动作网格只有 2 到 6 格，所以 K≥2 就基本饱和了。
+8. **`oracle_selection` 是代理结果。** 论文说的是“单独冻结、动作网格经过审计的留出集”，该批次未使用这份数据。这里的结果来自 900 测试集的像素暴露记录：按 case 计的指标可靠，按标签计的召回只用单缺陷例子。动作网格只有 2 到 6 格，所以 K≥2 就基本饱和了。
 9. **论文正文和这套实验不一致。** 3、4 两节写的仍然是 benchmark/v1、OpenHands、两个生成器、零样本 4B judge、Claude judge、r4/α8，而 `tables/datasets.tex` 和这里的结果都是 three-tier-900、r8/α16、自建修复循环和 8B 零样本 judge。
 
-## 修复循环在 Vulcan 上做的修正
+## 修复循环的修正
 
-开跑前在 `exp/vulcan-900` 上合入了以下修正，所有修复结果都基于修正后的代码：
+开跑前合入了以下修正，所有修复结果都基于修正后的代码：
 
 - **生成器提示词省略几何数组。** 数值数组换成 `__GEOM_k__` 占位符，并禁止编辑。58 例里候选和参考的数组逐例相同，缺陷都在可见文本中。程序文本从 90 M 字符降到 0.25 M。
 - **judge 的取景与训练图一致。** 9 例 66 张图中，52 张逐字节相同，其余只差 1 到 3 个边缘像素。

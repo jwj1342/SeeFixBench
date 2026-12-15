@@ -22,7 +22,7 @@ def main() -> None:
         text = path.read_text()
         def block(indent: str, name: str) -> str:
             rows = (frags / f"{name}.tex").read_text().rstrip("\n").splitlines()
-            return f"{indent}% rows: {name} (generated from the Vulcan runs; regenerated when results update)\n" + \
+            return f"{indent}% rows: {name} (generated from experiment outputs; regenerated when results update)\n" + \
                    "".join(f"{indent}{r}\n" for r in rows) + f"{indent}% end rows\n"
         text = TAB.sub(lambda m: block(m[1], m[2]).rstrip("\n"), text)
         text = BLOCK.sub(lambda m: block(m[1], m[2].split(" ")[0]), text)

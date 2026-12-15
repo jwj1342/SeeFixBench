@@ -24,5 +24,6 @@ __pycache__/
 web/node_modules/
 web/dist/
 
-# experiment data, checkpoints and logs on the cluster (docs/vulcan-handoff.md)
+# experiment data, checkpoints and logs on the cluster (docs/cluster.md)
 tio-runs/
+/scripts/exp900/transfer-manifest.tsv

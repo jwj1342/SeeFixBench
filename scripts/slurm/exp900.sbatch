@@ -2,7 +2,7 @@
 #SBATCH --job-name=tio-900
 # Three-tier-900 diagnosis jobs (her training and evaluation scripts in $TIO_RUNS/code900, unchanged).
 # Submit from the repo root. Account, GPU, CPU, memory, time and --output are given on the sbatch command line
-# (see docs/vulcan-handoff.md). Required env: MODE=sft|base|eval.
+# (see docs/cluster.md). Required env: MODE=sft|base|eval.
 #   MODE=sft  SIZE=8B SEEDS=20261213 SUPS=ordinary   train and evaluate
 #   MODE=base SIZES="2B 8B"                          zero-shot and pixel baselines
 #   MODE=eval SIZE=2B SEEDS=... SUPS=...             evaluate existing checkpoints in $TIO_RUNS/out

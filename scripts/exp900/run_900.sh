@@ -7,7 +7,7 @@
 #   MODE=base  SIZES="2B 4B 8B"                              -> zero-shot eval per size
 #   MODE=eval  SIZE=2B SEEDS=... SUPS=...                    -> eval existing checkpoints in $TIO_RUNS/out/level900-sft-$SIZE-* on $SPLIT
 set -uo pipefail
-TIO_RUNS=${TIO_RUNS:-/scratch/jwj/tio-runs}
+TIO_RUNS=${TIO_RUNS:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)/tio-runs}
 SPLIT=${SPLIT:-validation}
 RUN=$1; DATASET=$2; MODELS=$3
 MANIFEST_SHA=${MANIFEST_SHA:-6d0fc5344810396e9454e83c58572f9a9ecdcae4cb53a477f59e9dd541fc6c25}   # v1: her launch_three_tier_2b_wave.sh

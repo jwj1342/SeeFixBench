@@ -1,5 +1,5 @@
 #!/bin/bash
-# Regenerate the LaTeX fragments of paper/vulcan_results.tex (all Vulcan results in the paper's table formats).
+# Regenerate the LaTeX fragments for the result tables.
 # Run inside a short CPU job from the repo root:  srun ... bash scripts/exp900/staging.sh
 set -euo pipefail
 source scripts/setup_env.sh > /dev/null 2>&1; source .venv/bin/activate

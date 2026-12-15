@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #SBATCH --job-name=tio-withheld
 # Withheld-evidence evaluation: base model and every trained adapter of one size on the export with all exposing cells removed.
-# Submit from the repo root; account, GPU, CPU, memory, time and --output on the command line (docs/vulcan-handoff.md).
+# Submit from the repo root; account, GPU, CPU, memory, time and --output on the command line (docs/cluster.md).
 # Required env: SIZE=2B|4B|8B. Optional: DERIVED (export under $TIO_RUNS/data900, default three-tier-900-withheld-v1),
 #   MANIFEST_SHA (expected sha256 of its manifest.json; default is the withheld export's), TAG (run name prefix, default withheld),
 #   CODE (her code dir, default $TIO_RUNS/code900; v1.1: $TIO_RUNS/code900-v11), CKPT_TAG (adapters from

@@ -2,7 +2,7 @@
 # Withheld-evidence evaluation: her evaluator, unchanged, on the derived export where every exposing cell is removed.
 # Usage: bash run_withheld.sh <RUN_DIR> <DATASET_DIR> <MODELS_DIR> <SIZE>
 set -uo pipefail
-TIO_RUNS=${TIO_RUNS:-/scratch/jwj/tio-runs}
+TIO_RUNS=${TIO_RUNS:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)/tio-runs}
 RUN=$1; DATASET=$2; MODELS=$3; SIZE=$4
 MANIFEST_SHA=${MANIFEST_SHA:?expected manifest sha256 of the derived export}   # given by the caller, so the evaluator check means something
 STATUS=$RUN/status.tsv; mkdir -p "$RUN/logs"

@@ -79,9 +79,9 @@ source scripts/setup_local.sh
 # 六资产烟雾测试
 python scripts/run_oracle_supervision.py --out data/benchmarks/oracle-smoke --per-asset 1
 # 完整导出
-sbatch --account=def-zhouyang scripts/slurm/run_portable.sbatch env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python scripts/run_oracle_supervision.py --out data/benchmarks/oracle-new
+sbatch scripts/slurm/run_portable.sbatch env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python scripts/run_oracle_supervision.py --out data/benchmarks/oracle-new
 # 上一步完成后导出成对诊断
-sbatch --account=def-zhouyang scripts/slurm/run_portable.sbatch env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python scripts/export_paired_diagnosis.py --oracle data/benchmarks/oracle-new --out data/benchmarks/paired-new
+sbatch scripts/slurm/run_portable.sbatch env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python scripts/export_paired_diagnosis.py --oracle data/benchmarks/oracle-new --out data/benchmarks/paired-new
 # 已安装的 Qwen 环境；只加载处理器，无需 GPU
 HF_HUB_OFFLINE=1 .venv-qwen/bin/python scripts/validate_training_export.py --dataset data/benchmarks/oracle-new --out output/tokenizer-new.json
 ```

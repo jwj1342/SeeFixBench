@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 #SBATCH --job-name=tio-repair
 # Repair table job (scripts/run_repair_table.py). Submit from the repo root; account, GPU (only for zs8b_* and ours_*
-# judges), CPU, memory, time and --output on the command line (docs/vulcan-handoff.md).
+# judges), CPU, memory, time and --output on the command line (docs/cluster.md).
 # Required env: CASES (case dir or pack root), OUT (output dir), JUDGES (space list), GENERATOR (api|scripted-stop|scripted-fix).
 # Optional: GENERATOR_MODEL, ROUNDS (3), LIMIT, CASE_IDS (space list), CASE_IDS_FILE (one id per line), CONFIG,
 #           GEN_PROXY (http://user:token@host:port, used only for the generator API), PROBE_URL (curl probe at start),
-#           GEN_NO_PROXY (comma list of hosts, e.g. the in-cluster vLLM node, that bypass the prolog's http_proxy),
+#           GEN_NO_PROXY (comma list of hosts, e.g. the in-cluster vLLM node, that use direct connections),
 #           TIO_GENERATOR_RETRY_BUDGET_S (seconds of retries per generator call, default 1800),
 #           JUDGE_SEED (training seed of the ours_* adapters, default 20261013), PARALLEL (runner processes, default 1),
 #           CKPT_TAG (training runs the ours_* adapters come from, $TIO_RUNS/out/$CKPT_TAG-sft-*; default level900, v1.1: level900v11),

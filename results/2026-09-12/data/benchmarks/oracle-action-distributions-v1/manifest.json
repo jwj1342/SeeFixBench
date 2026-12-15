@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "complete",
-  "source": "/scratch/jwj/TurnItOver/data/benchmarks/oracle-v1",
-  "source_manifest_sha256": "9d28164154ef20443ea8206c3ae647db6224cf06733d0a6f7c2b25175f53da11",
+  "source": "data/benchmarks/oracle-v1",
+  "source_manifest_sha256": "7c759acf22c8406f5c1ec8b2c8e03c103bd0887ba1951e18586c47d873bfb8bb",
   "target_semantics": "empirical privileged-teacher action distribution conditional on exact public prefix",
   "limitations": [
     "Only exact pixel/context matches are grouped, separately within each split.",

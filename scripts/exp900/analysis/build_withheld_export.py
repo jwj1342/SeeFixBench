@@ -16,7 +16,7 @@ import os
 import hashlib, json, re, shutil
 from collections import Counter, defaultdict
 from pathlib import Path
-TIO = Path(os.environ.get('TIO_RUNS', '/scratch/jwj/tio-runs'))
+TIO = Path(os.environ.get('TIO_RUNS', Path(__file__).resolve().parents[3] / 'tio-runs'))
 VERSION = os.environ.get('VERSION', 'v1')
 SRC = TIO / ('data900/three-tier-900-sft-v1.1' if VERSION == 'v11' else 'data900/three-tier-900-sft-v1/episode_export')
 DST = TIO / f'data900/three-tier-900-withheld-{VERSION}/episode_export'

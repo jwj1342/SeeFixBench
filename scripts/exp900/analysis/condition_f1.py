@@ -2,7 +2,7 @@
 
 Rows: viewpoints only and joints only (runs cond-<condition>-<size>-<job>, from build_condition_exports.py) and the
 complete fixed scan (every L40S evaluation of the full validation export: the level900-eval-* re-evaluations and the
-Vulcan-trained 8B Ordinary seed), so every row is the same hardware. Per tier: case-level macro-F1 over the five taxonomy labels, a label absent from the tier scoring 0
+L40S-trained 8B Ordinary seed), so every row is the same hardware. Per tier: case-level macro-F1 over the five taxonomy labels, a label absent from the tier scoring 0
 as in her scorer, but against all annotated defects of each case (a condition that hides a defect costs recall).
 Usage: python scripts/exp900/analysis/condition_f1.py  -> prints and writes $TIO_RUNS/out/RESULTS-condition-f1.md
 """
